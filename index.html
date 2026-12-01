@@ -1,32 +1,175 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ConvertEase — Free Online Image, PDF &amp; Document Converter</title>
+
+    <!-- Viewport -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <!-- Primary SEO -->
+    <title>
+      ConvertEase - Free Online Image, PDF & Document Converter
+    </title>
+
     <meta
       name="description"
-      content="Convert, compress, merge and split images, PDFs and Word documents online for free. Image and PDF tools run in your browser, so files never leave your device."
+      content="Convert images, PDFs and Word documents online for free with ConvertEase. Convert JPG to PNG, PNG to JPG, compress images, resize images, merge PDFs and split PDFs securely."
     />
+
+    <meta
+      name="keywords"
+      content="ConvertEase, free online converter, image converter, JPG to PNG, PNG to JPG, WebP converter, image compressor, image resizer, PDF converter, merge PDF, split PDF, DOCX to PDF, free PDF tools"
+    />
+
+    <meta name="author" content="ConvertEase" />
+
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+
+    <meta name="googlebot" content="index, follow" />
+
+    <!-- Canonical URL -->
+    <link
+      rel="canonical"
+      href="https://convert-ease-s4.vercel.app/"
+    />
+
+    <!-- Theme -->
+    <meta name="theme-color" content="#0f172a" />
+
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
+
+    <link
+      rel="apple-touch-icon"
+      href="/apple-touch-icon.png"
+    />
+
+    <!-- Open Graph SEO -->
+    <meta property="og:type" content="website" />
+
+    <meta property="og:site_name" content="ConvertEase" />
+
+    <meta
+      property="og:title"
+      content="ConvertEase - Free Online Image, PDF & Document Converter"
+    />
+
+    <meta
+      property="og:description"
+      content="Convert, compress, resize, merge and split images and PDFs online for free. Fast, simple and secure file conversion with ConvertEase."
+    />
+
+    <meta
+      property="og:url"
+      content="https://convert-ease-s4.vercel.app/"
+    />
+
+    <meta
+      property="og:image"
+      content="https://convert-ease-s4.vercel.app/og-image.png"
+    />
+
+    <meta
+      property="og:image:alt"
+      content="ConvertEase - Free Online Image and PDF Converter"
+    />
+
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter Card -->
+    <meta
+      name="twitter:card"
+      content="summary_large_image"
+    />
+
+    <meta
+      name="twitter:title"
+      content="ConvertEase - Free Online File Converter"
+    />
+
+    <meta
+      name="twitter:description"
+      content="Free online image, PDF and document conversion tools. Convert, compress, resize, merge and split files easily."
+    />
+
+    <meta
+      name="twitter:image"
+      content="https://convert-ease-s4.vercel.app/og-image.png"
+    />
+
+    <!-- Structured Data: WebApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ConvertEase",
+        "url": "https://convert-ease-s4.vercel.app/",
+        "description": "Free online image, PDF and document converter. Convert, compress, resize, merge and split files online.",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "browserRequirements": "Requires JavaScript and a modern web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Google Fonts Preconnect -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <!-- Geist & Outfit Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Material Symbols -->
     <link
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
       rel="stylesheet"
     />
+
+    <!-- Theme Preference -->
     <script>
       try {
-        if (localStorage.getItem("convertease-theme") === "dark") {
+        if (
+          localStorage.getItem("convertease-theme") === "dark"
+        ) {
           document.documentElement.classList.add("dark");
         }
       } catch (e) {}
     </script>
+
   </head>
-  <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <body
+    class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased"
+  >
+
+    <!-- React Application -->
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+
+    <script
+      type="module"
+      src="/src/main.jsx"
+    ></script>
+
   </body>
 </html>
