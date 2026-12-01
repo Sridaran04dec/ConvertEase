@@ -30,7 +30,7 @@ const PAGES = {
   contact: {
     title: "Contact",
     body: [
-      "Questions, bugs or feature requests? Email sri04dec@gmail.com."
+      "Questions, bugs or feature requests? Gmail sri04dec@gmail.com"
     ],
   },
 };
