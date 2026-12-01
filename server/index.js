@@ -22,14 +22,41 @@ app.use(helmet());
 app.use(cors({ origin: FRONTEND_URL.split(",") }));
 app.use(rateLimit({ windowMs: 15 * 60 * 1000, max: 30, standardHeaders: true, legacyHeaders: false }));
 
+const UPLOAD_DIR = path.join(os.tmpdir(), "convertease-uploads");
+
 const upload = multer({
-  dest: path.join(os.tmpdir(), "convertease-uploads"),
+  dest: UPLOAD_DIR,
   limits: { fileSize: MAX_MB * 1024 * 1024, files: 1 },
   fileFilter: (_req, file, cb) => {
     const ok = file.originalname.toLowerCase().endsWith(".docx");
     cb(ok ? null : new Error("Only .docx files are supported."), ok);
   },
 });
+
+// Safety net: remove leftover temp files older than 1 hour
+const HOUR = 60 * 60 * 1000;
+
+const removeIfOld = (p) => {
+  try {
+    if (Date.now() - fs.statSync(p).mtimeMs > HOUR) fs.rmSync(p, { recursive: true, force: true });
+  } catch {
+    /* already gone */
+  }
+};
+
+setInterval(() => {
+  try {
+    const tmp = os.tmpdir();
+    for (const name of fs.readdirSync(tmp)) {
+      if (name.startsWith("convertease-") && name !== "convertease-uploads") removeIfOld(path.join(tmp, name));
+    }
+    if (fs.existsSync(UPLOAD_DIR)) {
+      for (const name of fs.readdirSync(UPLOAD_DIR)) removeIfOld(path.join(UPLOAD_DIR, name));
+    }
+  } catch (e) {
+    console.error("Cleanup failed:", e.message);
+  }
+}, HOUR);
 
 app.get("/api/health", (_req, res) => res.json({ success: true, status: "ok" }));
 
