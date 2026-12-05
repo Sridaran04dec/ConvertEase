@@ -6,6 +6,7 @@ const linkCls =
 
 export default function Navbar() {
   const [dark, setDark] = useState(() => document.documentElement.classList.contains("dark"));
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -16,8 +17,22 @@ export default function Navbar() {
     }
   }, [dark]);
 
+  // Transparent at the top of the page, glass once you scroll
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <header className="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-surface-container-high dark:border-dark-surface-container-high">
+    <header
+      className={`sticky top-0 z-30 border-b transition-[background-color,border-color,backdrop-filter] duration-surface-enter ${
+        scrolled
+          ? "bg-light-surface/65 dark:bg-dark-surface/65 backdrop-blur-xl border-white/50 dark:border-white/10"
+          : "bg-transparent border-transparent"
+      }`}
+    >
       <div className="max-w-[1200px] mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
         <Link
           to="/"
@@ -40,7 +55,7 @@ export default function Navbar() {
           type="button"
           onClick={() => setDark((d) => !d)}
           aria-label="Toggle dark mode"
-          className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
+          className="glass inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant transition-colors duration-state-change hover:text-light-on-surface dark:hover:text-dark-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
         >
           <span className="material-symbols-outlined text-[20px]" aria-hidden="true">
             {dark ? "light_mode" : "dark_mode"}

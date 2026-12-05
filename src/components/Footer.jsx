@@ -5,7 +5,7 @@ const linkCls =
 
 export default function Footer() {
   return (
-    <footer className="bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-surface-container-high dark:border-dark-surface-container-high">
+    <footer className="bg-white/45 dark:bg-dark-surface/50 backdrop-blur-xl border-t border-white/50 dark:border-white/10">
       <div className="max-w-[1200px] mx-auto px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
         <div className="flex flex-col gap-gutter-xs">
           <span className="font-headline text-title-md">ConvertEase</span>

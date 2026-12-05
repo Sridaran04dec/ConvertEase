@@ -1,5 +1,6 @@
 import { Route, Routes, useParams } from "react-router-dom";
 import { Toaster } from "react-hot-toast";
+import AnimatedBackground from "./components/AnimatedBackground";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -18,6 +19,7 @@ function ToolRoute() {
 export default function App() {
   return (
     <div className="min-h-screen flex flex-col">
+      <AnimatedBackground />
       <Navbar />
       <main className="flex-1">
         <Routes>

@@ -39,16 +39,27 @@ export default function Home() {
     <>
       <section className="max-w-[1200px] mx-auto px-gutter-lg pt-section pb-gutter-xl">
         <div className="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md">
-          <h1 className="font-headline text-display-lg-mobile md:text-display-lg text-balance">
-            Every file tool you need, in one clean workspace
+          <span className="fade-up glass inline-flex items-center gap-gutter-sm rounded-full px-gutter-md py-gutter-xs font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span className="material-symbols-outlined text-[16px] text-light-primary dark:text-dark-primary" aria-hidden="true">verified_user</span>
+            Free · No sign-up · Files stay on your device
+          </span>
+          <h1
+            style={{ animationDelay: "80ms" }}
+            className="fade-up font-headline text-display-lg-mobile md:text-display-lg text-balance"
+          >
+            Every file tool you need, in <span className="text-gradient">one clean workspace</span>
           </h1>
-          <p className="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose">
+          <p
+            style={{ animationDelay: "160ms" }}
+            className="fade-up font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty max-w-prose"
+          >
             Convert images, merge or split PDFs, and turn Word documents into crisp PDFs. Image and PDF tools run in your browser, so those files never leave your device.
           </p>
 
           <div
             role="search"
-            className="w-full max-w-xl mt-gutter-sm flex items-center gap-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-gutter-md py-gutter-sm shadow-sm focus-within:ring-2 focus-within:ring-light-primary dark:focus-within:ring-dark-primary"
+            style={{ animationDelay: "240ms" }}
+            className="fade-up glass w-full max-w-xl mt-gutter-sm flex items-center gap-gutter-sm rounded-full px-gutter-md py-gutter-sm focus-within:ring-2 focus-within:ring-light-primary dark:focus-within:ring-dark-primary"
           >
             <span className="material-symbols-outlined text-[20px] text-light-outline dark:text-dark-outline shrink-0" aria-hidden="true">search</span>
             <input
@@ -61,7 +72,7 @@ export default function Home() {
             />
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-gutter-sm mt-gutter-xs" role="group" aria-label="Filter tools by category">
+          <div style={{ animationDelay: "320ms" }} className="fade-up flex flex-wrap items-center justify-center gap-gutter-sm mt-gutter-xs" role="group" aria-label="Filter tools by category">
             {CHIPS.map((c) => {
               const active = category === c.key;
               return (
@@ -72,8 +83,8 @@ export default function Home() {
                   onClick={() => setCategory(c.key)}
                   className={`inline-flex items-center rounded-full px-gutter-md py-gutter-xs font-label text-label-lg transition-colors duration-state-change ${
                     active
-                      ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary"
-                      : "bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-highest dark:hover:bg-dark-surface-container-highest"
+                      ? "bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md"
+                      : "glass text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-white/80 dark:hover:bg-white/15"
                   }`}
                 >
                   {c.label}
@@ -97,8 +108,8 @@ export default function Home() {
                 </span>
               </div>
               <div className={`grid ${cat.grid} gap-gutter-lg items-stretch`}>
-                {list.map((t) => (
-                  <ToolCard key={t.slug} tool={t} />
+                {list.map((t, i) => (
+                  <ToolCard key={t.slug} tool={t} index={i} />
                 ))}
               </div>
             </section>
@@ -106,7 +117,7 @@ export default function Home() {
         })}
 
         {visible.length === 0 && (
-          <div className="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <div className="glass rounded-lg p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
             <span className="material-symbols-outlined text-[32px] text-light-outline dark:text-dark-outline" aria-hidden="true">search_off</span>
             <p className="font-headline text-title-lg">No matching tools found</p>
             <p className="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
