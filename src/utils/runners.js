@@ -51,7 +51,27 @@ async function runImageConvert(tool, files, o, report, signal) {
   };
 }
 
+async function wakeServer(report, signal) {
+  // Render free tier sleeps after 15 min. Ping /api/health until it answers.
+  for (let attempt = 1; attempt <= 6; attempt++) {
+    checkCancelled(signal);
+    try {
+      await axios.get(`${API_URL}/api/health`, { signal, timeout: 20000 });
+      return;
+    } catch (err) {
+      if (axios.isCancel(err)) throw new Error("cancelled");
+      report(5, `Waking up the server (try ${attempt} of 6). The free server can take up to a minute…`);
+      await new Promise((r) => setTimeout(r, 4000));
+    }
+  }
+  throw new Error(
+    "Cannot reach the conversion server. It may still be starting, so wait a minute and try again. If it keeps failing, check FRONTEND_URL on the server."
+  );
+}
+
 async function runDocx(files, report, signal) {
+  await wakeServer(report, signal);
+
   const form = new FormData();
   form.append("file", files[0]);
   try {
